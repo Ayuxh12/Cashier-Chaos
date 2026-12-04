@@ -1,0 +1,240 @@
+[gd_scene format=4 uid="uid://c5l1g1ahvuqc1"]
+
+[ext_resource type="Texture2D" uid="uid://d0add8sp3srmi" path="res://assets/sprites/environment/Sheets/1x/floors.png" id="1_0rn45"]
+[ext_resource type="PackedScene" uid="uid://pccnv6xgdky0" path="res://scenes/main/customer.tscn" id="1_eyswd"]
+[ext_resource type="Texture2D" uid="uid://dgdxoy6kbkyct" path="res://assets/sprites/characters/PixelTownsfolk/sheets/Waiter.png" id="2_7s3o2"]
+[ext_resource type="Texture2D" uid="uid://hjske3oukul1" path="res://assets/sprites/environment/Sheets/1x/walls_store.png" id="2_sg6x4"]
+[ext_resource type="Texture2D" uid="uid://bg5plls0ulmig" path="res://assets/sprites/environment/Sheets/1x/fixtures.png" id="3_pn8wo"]
+[ext_resource type="Script" uid="uid://cfjtae5kdwxcd" path="res://scripts/store_props.gd" id="4_d3yve"]
+[ext_resource type="Texture2D" uid="uid://bs5k3n55kk8s1" path="res://assets/sprites/environment/Sheets/1x/storefronts.png" id="4_pn8wo"]
+[ext_resource type="Texture2D" uid="uid://os8jfkb2qf73" path="res://assets/sprites/environment/Sheets/1x/mats.png" id="5_eyswd"]
+[ext_resource type="Script" uid="uid://olurgclrkblj" path="res://scripts/customer_spawner.gd" id="8_8dr6n"]
+[ext_resource type="Script" uid="uid://eaatn8tnnchw" path="res://scripts/store_navigation.gd" id="8_h32jb"]
+[ext_resource type="Script" uid="uid://bcynrg0n2gq1h" path="res://scripts/checkout_interaction.gd" id="11_gyiw3"]
+[ext_resource type="Script" uid="uid://5q20xheb80m1" path="res://scripts/shift_manager.gd" id="12_f34m3"]
+[ext_resource type="Script" uid="uid://bruhro66lm4cc" path="res://scripts/pause_menu.gd" id="13_utac4"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eyswd"]
+texture = ExtResource("1_0rn45")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_vaglg"]
+sources/1 = SubResource("TileSetAtlasSource_eyswd")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d3yve"]
+texture = ExtResource("2_sg6x4")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ue1db"]
+sources/0 = SubResource("TileSetAtlasSource_d3yve")
+
+[node name="Gameplay" type="Node2D" unique_id=999763772]
+
+[node name="Cashier" parent="." unique_id=1995525861 instance=ExtResource("1_eyswd")]
+position = Vector2(556, 188)
+collision_layer = 0
+collision_mask = 0
+character_texture = ExtResource("2_7s3o2")
+movement_speed = 0.0
+
+[node name="Floor" type="TileMapLayer" parent="." unique_id=1001743279]
+z_index = -1
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAAAAQABAAAAAAAAAAEAAQABAAAAAAABAAEAAQABAAAAAAABAAIAAQABAAAAAAACAAIAAQABAAAAAAACAAMAAQABAAAAAAADAAQAAQABAAAAAAAEAAQAAQABAAAAAAAEAAUAAQABAAAAAAAFAAUAAQABAAAAAAAGAAUAAQABAAAAAAAGAAYAAQABAAAAAAAHAAYAAQABAAAAAAAIAAYAAQABAAAAAAAJAAYAAQABAAAAAAAJAAcAAQABAAAAAAAKAAcAAQABAAAAAAALAAcAAQABAAAAAAAMAAcAAQABAAAAAAANAAcAAQABAAAAAAANAAgAAQABAAAAAAAOAAgAAQABAAAAAAAPAAgAAQABAAAAAAAPAAkAAQABAAAAAAAQAAkAAQABAAAAAAARAAkAAQABAAAAAAASAAkAAQABAAAAAAASAAoAAQABAAAAAAATAAoAAQABAAAAAAATAAsAAQABAAAAAAASAAsAAQABAAAAAAARAAsAAQABAAAAAAAQAAsAAQABAAAAAAAPAAsAAQABAAAAAAAOAAsAAQABAAAAAAANAAsAAQABAAAAAAAMAAsAAQABAAAAAAALAAsAAQABAAAAAAAKAAsAAQABAAAAAAAJAAsAAQABAAAAAAAIAAsAAQABAAAAAAAHAAsAAQABAAAAAAAGAAsAAQABAAAAAAAFAAsAAQABAAAAAAAEAAsAAQABAAAAAAADAAsAAQABAAAAAAACAAsAAQABAAAAAAABAAsAAQABAAAAAAAAAAsAAQABAAAAAAAAAAoAAQABAAAAAAAAAAkAAQABAAAAAAAAAAgAAQABAAAAAAAAAAcAAQABAAAAAAAAAAYAAQABAAAAAAAAAAUAAQABAAAAAAAAAAQAAQABAAAAAAAAAAMAAQABAAAAAAAAAAIAAQABAAAAAAATAAAAAQABAAAAAAASAAAAAQABAAAAAAARAAAAAQABAAAAAAAQAAAAAQABAAAAAAAPAAAAAQABAAAAAAAOAAAAAQABAAAAAAANAAAAAQABAAAAAAAMAAAAAQABAAAAAAALAAAAAQABAAAAAAAKAAAAAQABAAAAAAAJAAAAAQABAAAAAAAIAAAAAQABAAAAAAAHAAAAAQABAAAAAAAGAAAAAQABAAAAAAAFAAAAAQABAAAAAAAEAAAAAQABAAAAAAADAAAAAQABAAAAAAACAAAAAQABAAAAAAABAAAAAQABAAAAAAATAAkAAQABAAAAAAATAAgAAQABAAAAAAATAAcAAQABAAAAAAATAAYAAQABAAAAAAATAAUAAQABAAAAAAATAAQAAQABAAAAAAATAAMAAQABAAAAAAATAAIAAQABAAAAAAATAAEAAQABAAAAAAASAAEAAQABAAAAAAARAAEAAQABAAAAAAAQAAEAAQABAAAAAAAPAAEAAQABAAAAAAAOAAEAAQABAAAAAAANAAEAAQABAAAAAAAMAAEAAQABAAAAAAALAAEAAQABAAAAAAAKAAEAAQABAAAAAAAJAAEAAQABAAAAAAAIAAEAAQABAAAAAAAHAAEAAQABAAAAAAAGAAEAAQABAAAAAAAFAAEAAQABAAAAAAAEAAEAAQABAAAAAAADAAEAAQABAAAAAAACAAEAAQABAAAAAAADAAIAAQABAAAAAAAEAAIAAQABAAAAAAAFAAIAAQABAAAAAAAGAAIAAQABAAAAAAAHAAIAAQABAAAAAAAIAAIAAQABAAAAAAAJAAIAAQABAAAAAAAKAAIAAQABAAAAAAALAAIAAQABAAAAAAAMAAIAAQABAAAAAAANAAIAAQABAAAAAAAOAAIAAQABAAAAAAAPAAIAAQABAAAAAAAQAAIAAQABAAAAAAARAAIAAQABAAAAAAASAAIAAQABAAAAAAARAAMAAQABAAAAAAAQAAMAAQABAAAAAAAPAAMAAQABAAAAAAAOAAMAAQABAAAAAAANAAMAAQABAAAAAAAMAAMAAQABAAAAAAALAAMAAQABAAAAAAAKAAMAAQABAAAAAAAJAAMAAQABAAAAAAAIAAMAAQABAAAAAAAHAAMAAQABAAAAAAAGAAMAAQABAAAAAAAFAAMAAQABAAAAAAAEAAMAAQABAAAAAAADAAMAAQABAAAAAAABAAMAAQABAAAAAAABAAQAAQABAAAAAAABAAUAAQABAAAAAAABAAYAAQABAAAAAAABAAcAAQABAAAAAAABAAgAAQABAAAAAAABAAkAAQABAAAAAAABAAoAAQABAAAAAAACAAoAAQABAAAAAAACAAkAAQABAAAAAAACAAgAAQABAAAAAAACAAcAAQABAAAAAAACAAYAAQABAAAAAAACAAUAAQABAAAAAAACAAQAAQABAAAAAAADAAUAAQABAAAAAAADAAYAAQABAAAAAAADAAcAAQABAAAAAAADAAgAAQABAAAAAAADAAkAAQABAAAAAAAEAAkAAQABAAAAAAAEAAoAAQABAAAAAAADAAoAAQABAAAAAAAFAAoAAQABAAAAAAAFAAkAAQABAAAAAAAFAAgAAQABAAAAAAAFAAcAAQABAAAAAAAFAAYAAQABAAAAAAAEAAYAAQABAAAAAAAEAAcAAQABAAAAAAAEAAgAAQABAAAAAAAGAAcAAQABAAAAAAAFAAQAAQABAAAAAAAGAAQAAQABAAAAAAAHAAQAAQABAAAAAAAIAAQAAQABAAAAAAAJAAQAAQABAAAAAAAKAAQAAQABAAAAAAALAAQAAQABAAAAAAAMAAQAAQABAAAAAAANAAQAAQABAAAAAAAOAAQAAQABAAAAAAAPAAQAAQABAAAAAAAQAAQAAQABAAAAAAARAAQAAQABAAAAAAASAAQAAQABAAAAAAASAAMAAQABAAAAAAASAAUAAQABAAAAAAASAAYAAQABAAAAAAASAAcAAQABAAAAAAASAAgAAQABAAAAAAARAAoAAQABAAAAAAAQAAoAAQABAAAAAAAPAAoAAQABAAAAAAAOAAoAAQABAAAAAAANAAoAAQABAAAAAAAMAAoAAQABAAAAAAALAAoAAQABAAAAAAAKAAoAAQABAAAAAAAJAAoAAQABAAAAAAAIAAoAAQABAAAAAAAHAAkAAQABAAAAAAAGAAkAAQABAAAAAAAGAAoAAQABAAAAAAAGAAgAAQABAAAAAAAHAAoAAQABAAAAAAAHAAgAAQABAAAAAAAHAAcAAQABAAAAAAAHAAUAAQABAAAAAAAIAAUAAQABAAAAAAAIAAcAAQABAAAAAAAIAAgAAQABAAAAAAAIAAkAAQABAAAAAAAJAAkAAQABAAAAAAAJAAgAAQABAAAAAAAJAAUAAQABAAAAAAAKAAUAAQABAAAAAAAKAAYAAQABAAAAAAAKAAgAAQABAAAAAAAKAAkAAQABAAAAAAALAAkAAQABAAAAAAALAAgAAQABAAAAAAALAAYAAQABAAAAAAALAAUAAQABAAAAAAAMAAUAAQABAAAAAAAMAAYAAQABAAAAAAAMAAgAAQABAAAAAAAMAAkAAQABAAAAAAANAAkAAQABAAAAAAANAAYAAQABAAAAAAANAAUAAQABAAAAAAAOAAUAAQABAAAAAAAOAAYAAQABAAAAAAAOAAcAAQABAAAAAAAOAAkAAQABAAAAAAAPAAcAAQABAAAAAAAPAAYAAQABAAAAAAAPAAUAAQABAAAAAAAQAAUAAQABAAAAAAAQAAYAAQABAAAAAAAQAAcAAQABAAAAAAAQAAgAAQABAAAAAAARAAgAAQABAAAAAAARAAcAAQABAAAAAAARAAYAAQABAAAAAAARAAUAAQABAAAAAAA=")
+tile_set = SubResource("TileSet_vaglg")
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=822081121]
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAABAAAAAAABAAAAAAACAAAAAAABAAAAAAADAAAAAAABAAAAAAAEAAAAAAABAAAAAAAFAAAAAAABAAAAAAAGAAAAAAABAAAAAAAHAAAAAAABAAAAAAAIAAAAAAABAAAAAAAJAAAAAAABAAAAAAAKAAAAAAABAAAAAAALAAAAAAABAAAAAAAMAAAAAAABAAAAAAANAAAAAAABAAAAAAAOAAAAAAABAAAAAAAPAAAAAAABAAAAAAAQAAAAAAABAAAAAAARAAAAAAABAAAAAAASAAAAAAABAAAAAAATAAAAAAABAAAAAAAAAAEAAAAFAAAAAAAAAAIAAAAFAAAAAAAAAAMAAAAFAAAAAAAAAAQAAAAFAAAAAAAAAAUAAAAFAAAAAAAAAAYAAAAFAAAAAAAAAAcAAAAFAAAAAAAAAAgAAAAFAAAAAAAAAAkAAAAFAAAAAAAAAAoAAAAFAAAAAAAAAAAAAAABAAAAAAATAAEAAAAFAAAAAAATAAIAAAAFAAAAAAATAAMAAAAFAAAAAAATAAQAAAAFAAAAAAATAAUAAAAFAAAAAAATAAYAAAAFAAAAAAATAAcAAAAFAAAAAAATAAgAAAAFAAAAAAATAAkAAAAFAAAAAAATAAoAAAAFAAAAAAAEAAoAAAAFAAAAAAADAAoAAAAFAAAAAAACAAoAAAAFAAAAAAABAAoAAAAFAAAAAAAHAAoAAAAFAAAAAAAIAAoAAAAFAAAAAAAJAAoAAAAFAAAAAAAKAAoAAAAFAAAAAAALAAoAAAAFAAAAAAAMAAoAAAAFAAAAAAANAAoAAAAFAAAAAAAOAAoAAAAFAAAAAAAPAAoAAAAFAAAAAAAFAAoAAAAFAAAAAAAGAAoAAAAFAAAAAAAQAAoAAAAFAAAAAAASAAoAAAAFAAAAAAA=")
+tile_set = SubResource("TileSet_ue1db")
+
+[node name="StoreProps" type="Node2D" parent="." unique_id=1793963260]
+script = ExtResource("4_d3yve")
+
+[node name="Shelf01" type="Sprite2D" parent="StoreProps" unique_id=1112985828]
+position = Vector2(64, 48)
+scale = Vector2(2, 2)
+texture = ExtResource("3_pn8wo")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 32)
+
+[node name="EntranceDoor" type="Sprite2D" parent="StoreProps" unique_id=1761402884]
+position = Vector2(176, 328)
+scale = Vector2(2, 2)
+texture = ExtResource("4_pn8wo")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 0, 16, 16)
+
+[node name="EntranceMat" type="Sprite2D" parent="StoreProps" unique_id=525049893]
+position = Vector2(144, 296)
+scale = Vector2(2, 2)
+texture = ExtResource("5_eyswd")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 16)
+
+[node name="ExitMat" type="Sprite2D" parent="StoreProps" unique_id=1776978089]
+position = Vector2(512, 296)
+scale = Vector2(2, 2)
+texture = ExtResource("5_eyswd")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 16)
+
+[node name="ExitDoor" type="Sprite2D" parent="StoreProps" unique_id=2103007201]
+position = Vector2(544, 328)
+scale = Vector2(2, 2)
+texture = ExtResource("4_pn8wo")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 0, 16, 16)
+
+[node name="ShoppingBasket01" type="Sprite2D" parent="StoreProps" unique_id=534488369]
+position = Vector2(48, 272)
+scale = Vector2(2, 2)
+texture = ExtResource("3_pn8wo")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 32, 16, 16)
+
+[node name="ShoppingBasket02" type="Sprite2D" parent="StoreProps" unique_id=1297827989]
+position = Vector2(80, 272)
+scale = Vector2(2, 2)
+texture = ExtResource("3_pn8wo")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 32, 16, 16)
+
+[node name="ShoppingBasket03" type="Sprite2D" parent="StoreProps" unique_id=1182805855]
+position = Vector2(112, 272)
+scale = Vector2(2, 2)
+texture = ExtResource("3_pn8wo")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 32, 16, 16)
+
+[node name="CheckoutCounter" type="Sprite2D" parent="StoreProps" unique_id=946231823]
+position = Vector2(448, 176)
+scale = Vector2(2, 2)
+texture = ExtResource("3_pn8wo")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 32, 48, 16)
+
+[node name="CashRegister" type="Sprite2D" parent="StoreProps" unique_id=1694328551]
+position = Vector2(554, 176)
+scale = Vector2(2, 2)
+texture = ExtResource("3_pn8wo")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 32, 16, 16)
+
+[node name="Refrigerator01" type="Sprite2D" parent="StoreProps" unique_id=1714343541]
+position = Vector2(480, 48)
+scale = Vector2(2, 2)
+texture = ExtResource("3_pn8wo")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 32)
+
+[node name="ProduceDisplay01" type="Sprite2D" parent="StoreProps" unique_id=462491491]
+position = Vector2(96, 158)
+scale = Vector2(2, 2)
+texture = ExtResource("3_pn8wo")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 0, 32, 16)
+
+[node name="ProduceDisplay02" type="Sprite2D" parent="StoreProps" unique_id=1810407905]
+position = Vector2(256, 158)
+scale = Vector2(2, 2)
+texture = ExtResource("3_pn8wo")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 0, 32, 16)
+
+[node name="Shelf02" type="Sprite2D" parent="StoreProps" unique_id=742077920]
+position = Vector2(192, 48)
+scale = Vector2(2, 2)
+texture = ExtResource("3_pn8wo")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 32)
+
+[node name="Shelf03" type="Sprite2D" parent="StoreProps" unique_id=1603790096]
+position = Vector2(320, 48)
+scale = Vector2(2, 2)
+texture = ExtResource("3_pn8wo")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 32)
+
+[node name="StoreNavigation" type="Node2D" parent="." unique_id=36030481]
+script = ExtResource("8_h32jb")
+show_debug = false
+
+[node name="CustomerSpawner" type="Node" parent="." unique_id=1122161882]
+script = ExtResource("8_8dr6n")
+customer_scene = ExtResource("1_eyswd")
+
+[node name="CheckoutInteraction" type="Node2D" parent="." unique_id=354864369]
+script = ExtResource("11_gyiw3")
+
+[node name="ShiftManager" type="Node" parent="." unique_id=2030766925]
+script = ExtResource("12_f34m3")
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=678953097]
+script = ExtResource("13_utac4")

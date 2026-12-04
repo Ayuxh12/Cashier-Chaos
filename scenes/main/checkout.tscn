@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dcc87cd8w008i"]
+
+[ext_resource type="Texture2D" uid="uid://b7ql6bf0ye2v" path="res://assets/sprites/ui/checkout_base.png" id="1_jtw24"]
+[ext_resource type="Script" uid="uid://mpw7ltbbgqan" path="res://scripts/checkout.gd" id="1_khiu8"]
+[ext_resource type="Script" uid="uid://df64sd8gk0ynj" path="res://scripts/checkout_items.gd" id="3_l30te"]
+[ext_resource type="Script" uid="uid://bm0k1mdg8rahd" path="res://scripts/product_catalogue.gd" id="4_m057j"]
+[ext_resource type="Script" uid="uid://bnrdr1kkit8lf" path="res://scripts/checkout_customers.gd" id="5_w3u6x"]
+
+[node name="Checkout" type="Control" unique_id=125911548]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_khiu8")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1968899334]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_jtw24")
+expand_mode = 1
+
+[node name="GroceryItems" type="Node2D" parent="." unique_id=514305185]
+script = ExtResource("3_l30te")
+
+[node name="ProductCatalogue" type="Node2D" parent="." unique_id=676049844]
+script = ExtResource("4_m057j")
+
+[node name="CheckoutCustomers" type="Node2D" parent="." unique_id=1195045868]
+script = ExtResource("5_w3u6x")

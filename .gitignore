@@ -1,0 +1,48 @@
+# Godot generated files
+.godot/
+.android/
+/android/
+
+# Export settings and credentials
+export_presets.cfg
+export_credentials.cfg
+*.keystore
+*.jks
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+*.idsig
+
+# Restricted third-party assets
+/assets/sprites/environment/
+/assets/sprites/characters/PixelTownsfolk/
+
+# AI working files
+/ai/
+
+# Exported builds
+*.exe
+*.apk
+*.aab
+*.pck
+*.wasm
+*.zip
+/builds/
+/exports/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE settings
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+*.bak

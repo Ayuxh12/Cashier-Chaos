@@ -1,0 +1,30 @@
+CASHIER CHAOS
+Scan. Bag. Pay. Repeat.
+
+GAME DEVELOPMENT
+Ayush Shaharkar
+
+ENGINE
+Godot Engine 4
+
+THIRD-PARTY ART ASSETS
+
+Modern Shops & Stores – Free Sample
+Art by Gridwright
+https://gridwright.store
+License: https://gridwright.store/licence
+
+Pixel Townsfolk
+Anemon Creative
+https://anemoncreative.itch.io/pixel-townsfolk-free-sprites
+
+Pixel Mart
+ghostpixxells
+https://ghostpixxells.itch.io/pixel-mart
+License: Creative Commons Zero (CC0 1.0)
+
+ADDITIONAL ASSETS
+AI-assisted custom checkout artwork, application icon,
+pixel lettering, synthesized music and sound effects.
+
+Third-party assets remain subject to their respective licenses.

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 32 32" shape-rendering="crispEdges">
+<!-- Pixel-grid cashier register emblem; original project artwork. -->
+<path fill="#142820" d="M4 0h24v2h2v2h2v24h-2v2h-2v2H4v-2H2v-2H0V4h2V2h2z"/>
+<path fill="#38584a" d="M4 2h24v2h2v24h-2v2H4v-2H2V4h2z"/>
+<path fill="#76977a" d="M5 3h22v1H5zM3 5h1v22H3z"/>
+<path fill="#213d32" d="M5 27h23v2H5zM28 5h1v22h-1z"/>
+<!-- Receipt -->
+<path fill="#172e26" d="M10 3h10v10H10z"/>
+<path fill="#f3e8c9" d="M11 4h8v9h-8z"/>
+<path fill="#a8aa91" d="M12 6h6v1h-6zM12 8h5v1h-5zM12 10h6v1h-6z"/>
+<!-- Register silhouette and shadow -->
+<path fill="#182a24" d="M6 11h18v2h2v5h2v9H4v-9h2z"/>
+<path fill="#b9b397" d="M7 12h16v2h2v5H6v-5h1z"/>
+<path fill="#e9e1c3" d="M8 12h15v1H8zM7 14h17v5H7z"/>
+<path fill="#677767" d="M9 14h13v4H9z"/>
+<path fill="#203a30" d="M10 15h11v2H10z"/>
+<path fill="#b9dda6" d="M12 15h1v2h-1zM15 15h2v1h-2zM18 15h2v2h-2z"/>
+<!-- Keypad base -->
+<path fill="#e9e1c3" d="M5 19h22v7H5z"/>
+<path fill="#a49e82" d="M6 20h20v5H6z"/>
+<g fill="#f7eed3"><path d="M7 20h4v2H7zM12 20h4v2h-4zM17 20h4v2h-4zM7 23h4v2H7zM12 23h4v2h-4zM17 23h4v2h-4z"/></g>
+<path fill="#b9dda6" d="M22 20h3v5h-3z"/>
+<path fill="#6d7f68" d="M5 26h22v1H5z"/>
+<path fill="#d9a95f" d="M25 5h2v1h-2zM24 6h4v1h-4zM25 7h2v1h-2z"/>
+</svg>

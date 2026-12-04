@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://pccnv6xgdky0"]
+
+[ext_resource type="Script" uid="uid://bedfsola3ud5c" path="res://scripts/customer.gd" id="1_weugq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3ngi3"]
+radius = 8.0
+
+[node name="Customer" type="CharacterBody2D" unique_id=1995525861]
+script = ExtResource("1_weugq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1977098436]
+texture_filter = 1
+scale = Vector2(2, 2)
+offset = Vector2(0, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1547800520]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_3ngi3")

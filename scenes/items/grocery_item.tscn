@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cao0jefrdhdgi"]
+
+[ext_resource type="Script" uid="uid://c0akyhk8ywy3j" path="res://scripts/grocery_item.gd" id="1_cs0vb"]
+[ext_resource type="Texture2D" uid="uid://cnh1ag4ktdelf" path="res://assets/sprites/groceries/banana.png" id="2_ilfbp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ngi3"]
+size = Vector2(52, 50)
+
+[node name="GroceryItem" type="Area2D" unique_id=721709420]
+script = ExtResource("1_cs0vb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1518928414]
+scale = Vector2(2, 2)
+texture = ExtResource("2_ilfbp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1498592535]
+position = Vector2(2, -1)
+shape = SubResource("RectangleShape2D_3ngi3")
