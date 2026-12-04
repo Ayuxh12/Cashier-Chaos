@@ -109,7 +109,17 @@ Manage a busy supermarket checkout, scan groceries, bag products, process paymen
 
 ## Screenshots
 
-Gameplay screenshots will be added here.
+| Main Menu | Supermarket |
+|---|---|
+| ![Main Menu](docs/screenshots/Main%20Menu.png) | ![Supermarket](docs/screenshots/Supermarket.png) |
+
+| Scanning and Bagging | Payment System |
+|---|---|
+| ![Checkout](docs/screenshots/Scanning%20and%20Bagging.png) | ![Payment](docs/screenshots/Payment%20System.png) |
+
+| Shift Results | Leaderboard |
+|---|---|
+| ![Shift Results](docs/screenshots/Shift%20Result.png) | ![Leaderboard](docs/screenshots/Leaderboard.png) |
 
 ## Play the Game
 
@@ -190,3 +200,4 @@ GitHub: [Ayuxh12](https://github.com/Ayuxh12)
 ---
 
 *Scan fast. Stay accurate. Survive the rush.*
+
