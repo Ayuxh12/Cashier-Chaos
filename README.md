@@ -1,6 +1,10 @@
 ﻿# Cashier Chaos
 
+![Cashier Chaos Cover](docs/cover.png)
+
 **Scan fast. Stay accurate. Survive the rush.**
+
+[Play Cashier Chaos on itch.io](https://ayuxh.itch.io/cashier-chaos)
 
 Cashier Chaos is a cross-platform 2D pixel-art supermarket cashier simulation game developed using Godot Engine and GDScript.
 
@@ -123,7 +127,12 @@ Manage a busy supermarket checkout, scan groceries, bag products, process paymen
 
 ## Play the Game
 
-Official playable builds will be available on itch.io.
+**[Play or download Cashier Chaos](https://ayuxh.itch.io/cashier-chaos)**
+
+- Play instantly in your browser.
+- Download the Windows 64-bit version.
+- Download the Android APK package.
+- Free to play.
 
 ## Running the Source Project
 
@@ -200,4 +209,6 @@ GitHub: [Ayuxh12](https://github.com/Ayuxh12)
 ---
 
 *Scan fast. Stay accurate. Survive the rush.*
+
+
 
